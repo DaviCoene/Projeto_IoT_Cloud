@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Monitoramento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Painel de Monitoramento</h1>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <section class="kpi-grid">
+            <article class="card">
+                <div class="card-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
+                    <h2 class="card-title">Temperatura</h2>
+                </div>
+                <p class="card-value">23°C</p>
+                <span class="card-status status-ok">Normal</span>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                    <h2 class="card-title">Umidade</h2>
+                </div>
+                <p class="card-value">68%</p>
+                <span class="card-status status-ok">Ideal</span>
+            </article>
+            
+            <article class="card">
+                <div class="card-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                    <h2 class="card-title">Proximidade</h2>
+                </div>
+                <p class="card-value">2.4m</p>
+                <span class="card-status status-alerta">Atenção</span>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <h2 class="card-title">Decibéis</h2>
+                </div>
+                <p class="card-value">55 dB</p>
+                <span class="card-status status-ok">Silencioso</span>
+            </article>
+        </section>
+
+        <section class="charts-grid">
+            <div class="chart-container">
+                <h3 class="chart-title">Histórico de Temperatura (24h)</h3>
+                <div class="chart-placeholder" id="temperature-chart">
+                    <span>Seu gráfico de temperatura será carregado aqui.</span>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h3 class="chart-title">Variação de Umidade e Ruído</h3>
+                <div class="chart-placeholder" id="humidity-noise-chart">
+                    <span>Seu gráfico de umidade/ruído será carregado aqui.</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>
