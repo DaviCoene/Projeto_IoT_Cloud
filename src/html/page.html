@@ -22,7 +22,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
                     <h2 class="card-title">Temperatura</h2>
                 </div>
-                <p class="card-value">23°C</p>
+                <p class="card-value" id="temp">23°C</p>
                 <span class="card-status status-ok">Normal</span>
             </article>
 
@@ -31,7 +31,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
                     <h2 class="card-title">Umidade</h2>
                 </div>
-                <p class="card-value">68%</p>
+                <p class="card-value" id="umid">68%</p>
                 <span class="card-status status-ok">Ideal</span>
             </article>
             
@@ -40,7 +40,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
                     <h2 class="card-title">Proximidade</h2>
                 </div>
-                <p class="card-value">2.4m</p>
+                <p class="card-value" id="dist">2.4m</p>
                 <span class="card-status status-alerta">Atenção</span>
             </article>
 
@@ -49,7 +49,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
                     <h2 class="card-title">Decibéis</h2>
                 </div>
-                <p class="card-value">55 dB</p>
+                <p class="card-value" id="som">55 dB</p>
                 <span class="card-status status-ok">Silencioso</span>
             </article>
         </section>
@@ -70,5 +70,6 @@
         </section>
 
     </main>
+    <script type="module" src="../js/script.js"></script>
 </body>
 </html>
