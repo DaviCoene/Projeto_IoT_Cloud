@@ -1,31 +1,39 @@
-// Declara a função como assíncrona
+// Declara a função como assíncrona para permitir uso de "await"
 async function buscarDados() {
-    try {
-      const response = await fetch('https://teste-a9e01-default-rtdb.firebaseio.com/.json');
-      const dados = await response.json();
-  
-      // DICA: Use console.log para ver exatamente o que a API retornou.
-      // Aperte F12 no navegador para ver o resultado no console.
-      console.log(dados);
-  
-      // Pega os elementos da tela
-      const umidade = document.getElementById("umid");
-      const temperatura = document.getElementById("temp");
-      const nivel = document.getElementById("som");
-      const distancia = document.getElementById("dist");
-  
-      // Acessa os dados recebidos e atualiza o HTML
-      // Cuidado com letras maiúsculas/minúsculas. Deve ser igual ao que está no Firebase.
-      umidade.innerHTML = dados.Solo.Monitoramento.Umidade + " %";
-      temperatura.innerHTML = dados.Solo.Monitoramento.Temperatura + " °C";
-      distancia.innerHTML = dados.Solo.Monitoramento.Distancia + " cm";
-      nivel.innerHTML = dados.Solo.Monitoramento.Ruido + " db";
-  
-    } catch (erro) {
-      console.error("Falha ao buscar dados:", erro);
-      // Adicione aqui uma mensagem de erro para o usuário, se desejar
+  try {
+    // Faz a requisição ao Firebase
+    const response = await fetch('https://teste-a9e01-default-rtdb.firebaseio.com/.json');
+    const dados = await response.json();
+
+    // Mostra no console o que o Firebase está retornando (útil para depuração)
+    console.log("Dados recebidos:", dados);
+
+    // Obtém os elementos do HTML pelos seus IDs
+    const umidade = document.getElementById("umid");
+    const temperatura = document.getElementById("temp");
+    const nivel = document.getElementById("som");
+    const distancia = document.getElementById("dist");
+
+    // 🔒 Validação: verifica se o objeto existe antes de acessar
+    if (dados && dados.Solo && dados.Solo.Monitoramento) {
+      const monitoramento = dados.Solo.Monitoramento;
+
+      // Atualiza o conteúdo HTML dos elementos com os valores atuais
+      umidade.innerHTML = `${monitoramento.Umidade ?? "—"} %`;
+      temperatura.innerHTML = `${monitoramento.Temperatura ?? "—"} °C`;
+      distancia.innerHTML = `${monitoramento.Distancia ?? "—"} cm`;
+      nivel.innerHTML = `${monitoramento.Ruido ?? "—"} dB`;
+    } else {
+      console.warn("Estrutura de dados inesperada:", dados);
     }
+
+  } catch (erro) {
+    console.error("Falha ao buscar dados do Firebase:", erro);
   }
-  
-  // Chama a função para que ela seja executada
-  buscarDados();
+}
+
+// Executa a primeira busca imediatamente ao carregar a página
+buscarDados();
+
+// Atualiza automaticamente a cada 1 segundo (1000 ms)
+setInterval(buscarDados, 1);
